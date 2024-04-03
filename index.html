@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTC2024 JavaScript 강의 1</title>
+  <meta name="description" content="2024 DTC 신입 대상 JavaScript 입문 강의 슬라이드 (1강)">
+  <link rel="icon" type="image/svg+xml" href="/javascript.svg">
+  <script type="module" src="/main.js"></script>
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section data-transition="zoom">
+      <h1>JavaScript</h1>
+      <p class="subtitle">1강 &mdash; 기초 문법</p>
+      <p class="byline">2024 DTC</p>
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h3 class="slide-title">슬라이드 보는 법</h3>
+        <table class="keys">
+          <tr><td>&rarr; / Space</td><td>다음으로</td></tr>
+          <tr><td>&larr;</td><td>이전으로</td></tr>
+          <tr><td>&darr; / &uarr;</td><td>같은 주제 안에서 단계 이동</td></tr>
+          <tr><td>O</td><td>전체 슬라이드 한눈에 보기</td></tr>
+          <tr><td>F</td><td>전체화면</td></tr>
+        </table>
+        <p class="hint">아래쪽 화살표가 보이면 그 주제는 단계별로 이어집니다</p>
+        <aside class="notes">처음에 30초만 안내하고 넘어갈 것. 세로 이동을 모르면 내용을 통째로 건너뛴다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">오늘 끝나면 할 수 있는 것</h3>
+        <ul class="goals">
+          <li>값을 변수에 담고 타입을 구분한다</li>
+          <li>비교하고 계산한다</li>
+          <li>여러 값을 배열과 객체로 묶는다</li>
+          <li>조건에 따라 갈라지고, 반복시킨다</li>
+          <li>코드를 함수로 묶어 재사용한다</li>
+        </ul>
+        <aside class="notes">프로그래밍 언어 처음이면 오늘이 제일 힘들다. 손으로 쳐보게 시킬 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">준비물</h3>
+        <p class="lead">브라우저에서 <kbd>F12</kbd> &rarr; Console</p>
+        <p class="hint">오늘 나오는 코드는 전부 여기에 바로 쳐볼 수 있습니다</p>
+        <aside class="notes">설치할 게 없다는 점이 JS의 최대 장점. 지금 다 같이 F12를 눌러보게 한다.</aside>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h3 class="slide-title">JavaScript란?</h3>
+        <img class="hero" src="/javascript.svg" width="200" height="200" alt="JavaScript 로고">
+      </section>
+
+      <section>
+        <h3 class="slide-title">JavaScript란?</h3>
+        <p class="lead">웹 프로젝트의 <strong>두뇌</strong></p>
+        <p class="hint">HTML은 뼈대, CSS는 피부, JavaScript는 움직임</p>
+        <aside class="notes">앞선 HTML/CSS 강의와 연결해준다. 버튼을 눌렀을 때 무언가 일어나게 하는 게 JS.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">JavaScript란?</h3>
+        <p class="lead">진입점이 없고 class 문법이 선택적이라<br/>
+        처음 배우기 가장 좋은 프로그래밍 언어</p>
+        <p class="hint">(부장 피셜)</p>
+        <aside class="notes">main 함수 같은 진입점을 안 만들어도 된다. 한 줄만 써도 바로 돌아간다.</aside>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h3 class="slide-title">오늘 배울 것</h3>
+        <ul class="toc two-col">
+          <li>1. 변수 &amp; 타입</li>
+          <li>2. 비교</li>
+          <li>3. 수학 및 계산</li>
+          <li>4. 배열</li>
+          <li>5. Object</li>
+          <li>6. if &amp; else</li>
+          <li>7. switch-case</li>
+          <li>8. for 반복문</li>
+          <li>9. while &amp; do-while</li>
+          <li>10. break, continue</li>
+          <li>11. 함수</li>
+        </ul>
+        <aside class="notes">1~5는 값을 다루는 법, 6~10은 흐름을 다루는 법, 11은 묶는 법. 이 세 덩어리로 안내한다.</aside>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>1. 변수 &amp; 타입</h2><p class="lead">값에 이름을 붙여 담아두려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            변수선언키워드 변수이름 = 변숫값
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            var
+            let
+            const
+          </code>
+        </pre>
+        <aside class="notes">셋 다 변수를 만든다. 차이는 다음 슬라이드.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            var name = '변수1';
+            let name = '변수2';
+            const name = '변수3';
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입 <span class="tag">무엇을 쓰나</span></h3>
+        <table class="summary">
+          <tr><td>const</td><td>한 번 정하면 못 바꿈. <strong>기본으로 이걸 쓴다</strong></td></tr>
+          <tr><td>let</td><td>나중에 바꿔야 할 때만</td></tr>
+          <tr><td>var</td><td>옛날 방식. 새로 쓰지 않는다</td></tr>
+        </table>
+        <aside class="notes">const 먼저, 못 버티면 let. var는 스코프 규칙이 달라 사고가 나므로 안 쓴다고 못 박을 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입 <span class="tag">const</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              const a = 1;
+              a = 2;
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">TypeError: Assignment to constant variable.</div>
+          </div>
+        </div>
+        <aside class="notes">실제로 콘솔에 쳐서 에러를 보여줄 것. 에러 메시지를 읽는 연습이기도 하다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입 <span class="tag">타입</span></h3>
+        <p class="lead">자주 쓰는 타입</p><p class="hint">number, boolean, BigInt, string, object, undefined</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 변수 &amp; 타입 <span class="tag">typeof</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              typeof 1;
+              typeof 0.7;
+              typeof "문자열";
+              typeof true;
+              typeof { K: 'V' };
+              typeof variable;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>typeof 1</code><span>'number'</span></div>
+            <div class="row"><code>typeof 0.7</code><span>'number'</span></div>
+            <div class="row"><code>typeof "문자열"</code><span>'string'</span></div>
+            <div class="row"><code>typeof true</code><span>'boolean'</span></div>
+            <div class="row"><code>typeof { K: 'V' }</code><span>'object'</span></div>
+            <div class="row"><code>typeof variable</code><span>'undefined'</span></div>
+          </div>
+        </div>
+        <aside class="notes">정수와 소수가 똑같이 number인 점을 짚어줄 것. 다른 언어와 다르다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">1. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">const</code>를 기본으로, 바꿔야 하면 <code class="inline">let</code></li>
+          <li>정수와 소수 모두 <code class="inline">number</code></li>
+          <li>타입이 궁금하면 <code class="inline">typeof</code></li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>2. 비교</h2><p class="lead">두 값을 견주어 보려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교</h3>
+        <p class="lead">수학에서는</p><p class="hint big">=, &lt;, &gt;, ≤, ≥, ≠</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교</h3>
+        <p class="lead">JavaScript에서는</p><p class="hint big">==, &lt;, &gt;, &lt;=, &gt;=, !=</p>
+        <aside class="notes">≤ 를 &lt;= 로 쓴다는 것, = 는 대입이라 비교는 == 라는 것 두 가지가 핵심.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let result1 = 10 &gt; 7;
+              let result2 = 10 &lt; 7;
+              let result3 = 10 == 7;
+              let result4 = 10 != 7;
+              let result5 = 10 &gt;= 7;
+              let result6 = 10 &lt;= 7;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>10 &gt; 7</code><span>true</span></div>
+            <div class="row"><code>10 &lt; 7</code><span>false</span></div>
+            <div class="row"><code>10 == 7</code><span>false</span></div>
+            <div class="row"><code>10 != 7</code><span>true</span></div>
+            <div class="row"><code>10 &gt;= 7</code><span>true</span></div>
+            <div class="row"><code>10 &lt;= 7</code><span>false</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">엄격한 비교</span></h3>
+        <h2 class="big-symbol">===</h2>
+        <p class="ask">여기서 등호를 하나 더 붙이면?</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">==</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let result1 = 1 == true;
+              let result2 = 3 == "3";
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>1 == true</code><span>true</span></div>
+            <div class="row"><code>3 == "3"</code><span>true</span></div>
+          </div>
+        </div>
+        <aside class="notes">== 는 타입을 알아서 맞춰준 뒤 비교한다. 숫자 1과 true를 같다고 본다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">===</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let result1 = 1 === true;
+              let result2 = 3 === "3";
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>1 === true</code><span>false</span></div>
+            <div class="row"><code>3 === "3"</code><span>false</span></div>
+          </div>
+        </div>
+        <aside class="notes">=== 는 타입이 다르면 그냥 다르다고 본다. 앞 슬라이드와 결과가 정반대인 것을 꼭 대조시킬 것. 실무에서는 === 만 쓴다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">결론</span></h3>
+        <ul class="summary-card">
+          <li><code class="inline">==</code> &mdash; 타입을 맞춰서 비교. 예상 밖의 결과가 나온다</li>
+          <li><code class="inline">===</code> &mdash; 타입까지 같아야 참</li>
+          <li>그냥 <code class="inline">===</code> 만 쓴다</li>
+        </ul>
+        <aside class="notes">이건 규칙으로 외우게 할 것. == 를 쓸 일은 거의 없다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">논리</span></h3>
+        <p class="lead">논리 연산자</p><p class="hint big">&amp;&amp;, ||, !</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">&amp;&amp; and</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              false &amp;&amp; false;
+              false &amp;&amp; true;
+              true &amp;&amp; false;
+              true &amp;&amp; true;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>false &amp;&amp; false</code><span>false</span></div>
+            <div class="row"><code>false &amp;&amp; true</code><span>false</span></div>
+            <div class="row"><code>true &amp;&amp; false</code><span>false</span></div>
+            <div class="row"><code>true &amp;&amp; true</code><span>true</span></div>
+          </div>
+        </div>
+        <aside class="notes">둘 다 참일 때만 참. "그리고".</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">|| or</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              false || false;
+              false || true;
+              true || false;
+              true || true;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>false || false</code><span>false</span></div>
+            <div class="row"><code>false || true</code><span>true</span></div>
+            <div class="row"><code>true || false</code><span>true</span></div>
+            <div class="row"><code>true || true</code><span>true</span></div>
+          </div>
+        </div>
+        <aside class="notes">하나만 참이어도 참. "또는".</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 비교 <span class="tag">! not</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              !false;
+              !true;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>!false</code><span>true</span></div>
+            <div class="row"><code>!true</code><span>false</span></div>
+          </div>
+        </div>
+        <aside class="notes">참/거짓을 뒤집는다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">2. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">&amp;&amp;</code> &mdash; 둘 다 참이어야 참</li>
+          <li><code class="inline">||</code> &mdash; 하나만 참이어도 참</li>
+          <li><code class="inline">!</code> &mdash; 뒤집기</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>3. 수학 및 계산</h2><p class="lead">값을 계산하려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산</h3>
+        <p class="lead">자주 쓰는 계산</p><p class="hint big">+, -, *, /, %</p>
+        <aside class="notes">% 는 나머지. 짝수/홀수 판별에 자주 쓴다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 10;
+              a = 5 + 7;
+              a = a + 5;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>let a = 10</code><span>10</span></div>
+            <div class="row"><code>a = 5 + 7</code><span>12</span></div>
+            <div class="row"><code>a = a + 5</code><span>17</span></div>
+          </div>
+        </div>
+        <aside class="notes">a = a + 5 는 수학의 등식이 아니라 "오른쪽을 계산해서 왼쪽에 넣어라"는 명령이다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">단축</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 10;
+              a = 5 + 7;
+              a += 5;   // a = a + 5 와 같다
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>a</code><span>17</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">단축</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 1, b = 2, c = 3, d = 4;
+              a += 3;
+              b -= 5;
+              c *= 3;
+              d /= 2;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>a</code><span>4</span></div>
+            <div class="row"><code>b</code><span>-3</span></div>
+            <div class="row"><code>c</code><span>9</span></div>
+            <div class="row"><code>d</code><span>2</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">증가</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 1;
+
+              a++;   // 값을 돌려준 뒤에 1 증가
+              a;
+
+              ++a;   // 1 증가시킨 뒤에 값을 돌려줌
+              a;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>a++</code><span>1</span></div>
+            <div class="row"><code>a</code><span>2</span></div>
+            <div class="row"><code>++a</code><span>3</span></div>
+            <div class="row"><code>a</code><span>3</span></div>
+          </div>
+        </div>
+        <p class="ask">++를 앞에 붙이면 뭐가 달라질까요?</p>
+        <aside class="notes">++ 가 앞에 붙냐 뒤에 붙냐로 돌려주는 값이 달라진다. 헷갈리면 그냥 한 줄에 하나씩 쓰라고 할 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">감소</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 5;
+
+              a--;
+              a;
+
+              --a;
+              a;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>a--</code><span>5</span></div>
+            <div class="row"><code>a</code><span>4</span></div>
+            <div class="row"><code>--a</code><span>3</span></div>
+            <div class="row"><code>a</code><span>3</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">Math</span></h3>
+        <p class="lead">Math</p>
+        <p class="hint">수학 계산을 모아둔 도구 상자<br/>number 타입에만 쓸 수 있다 (BigInt 불가)</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">Math 상수</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            Math.E;        // 자연상수, 약 2.718
+            Math.LN2;      // 2의 자연로그, 약 0.693
+            Math.LN10;     // 10의 자연로그, 약 2.303
+            Math.LOG2E;    // 밑이 2인 로그 E, 약 1.443
+            Math.LOG10E;   // 밑이 10인 로그 E, 약 0.434
+            Math.PI;       // 원주율, 약 3.1415
+            Math.SQRT1_2;  // 1/2의 제곱근, 약 0.707
+            Math.SQRT2;    // 2의 제곱근, 약 1.414
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">Math 함수</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            Math.abs(x);     // 절댓값
+            Math.floor(x);   // 소수점 내림 (작은 쪽으로)
+            Math.ceil(x);    // 소수점 올림 (큰 쪽으로)
+            Math.trunc(x);   // 소수점 버림 (0 쪽으로)
+            Math.round(x);   // 반올림
+            Math.max(x, y);  // 가장 큰 값
+            Math.min(x, y);  // 가장 작은 값
+            Math.pow(x, y);  // x의 y제곱
+            Math.sqrt(x);    // 제곱근
+            Math.cbrt(x);    // 세제곱근
+            Math.random();   // 0 이상 1 미만의 난수
+          </code>
+        </pre>
+        <aside class="notes">floor와 trunc는 양수에서 같지만 음수에서 갈린다. 다음 슬라이드에서 보여준다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 수학 및 계산 <span class="tag">floor vs trunc</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              Math.floor(-1.5);
+              Math.trunc(-1.5);
+              Math.floor(1.5);
+              Math.trunc(1.5);
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>Math.floor(-1.5)</code><span>-2</span></div>
+            <div class="row"><code>Math.trunc(-1.5)</code><span>-1</span></div>
+            <div class="row"><code>Math.floor(1.5)</code><span>1</span></div>
+            <div class="row"><code>Math.trunc(1.5)</code><span>1</span></div>
+          </div>
+        </div>
+        <aside class="notes">내림은 항상 작은 쪽으로, 버림은 항상 0 쪽으로. 음수에서만 차이가 난다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">3. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">+= -= *= /=</code> &mdash; 자기 자신을 계산해서 다시 담기</li>
+          <li><code class="inline">++ --</code> &mdash; 1씩 증가/감소</li>
+          <li><code class="inline">Math</code> &mdash; 수학 계산 도구 상자</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>4. 배열</h2><p class="lead">값 여러 개를 순서대로 묶으려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">4. 배열</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            let fruits = ['사과', '바나나', '포도'];
+          </code>
+        </pre>
+        <aside class="notes">대괄호로 묶고 쉼표로 구분한다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">4. 배열 <span class="tag">꺼내기</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let fruits = ['사과', '바나나', '포도'];
+
+              fruits[0];
+              fruits[1];
+              fruits[2];
+              fruits[3];
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>fruits[0]</code><span>'사과'</span></div>
+            <div class="row"><code>fruits[1]</code><span>'바나나'</span></div>
+            <div class="row"><code>fruits[2]</code><span>'포도'</span></div>
+            <div class="row"><code>fruits[3]</code><span>undefined</span></div>
+          </div>
+        </div>
+        <aside class="notes">번호가 0부터 시작한다는 게 제일 중요하다. 없는 자리를 꺼내면 에러가 아니라 undefined가 나온다는 점도.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">4. 배열 <span class="tag">길이와 추가</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let fruits = ['사과', '바나나', '포도'];
+
+              fruits.length;
+              fruits.push('딸기');
+              fruits.length;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>fruits.length</code><span>3</span></div>
+            <div class="row"><code>fruits.push('딸기')</code><span>4</span></div>
+            <div class="row"><code>fruits.length</code><span>4</span></div>
+          </div>
+        </div>
+        <aside class="notes">length는 개수, push는 뒤에 붙이기. 마지막 자리 번호는 항상 length - 1.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">4. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">[ ]</code> &mdash; 값을 순서대로 묶는다</li>
+          <li>번호는 <strong>0부터</strong> 시작</li>
+          <li><code class="inline">length</code> 개수, <code class="inline">push()</code> 뒤에 추가</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>5. Object</h2><p class="lead">값에 이름표를 붙여 묶으려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">5. Object</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let obj = { Key: 'Value' };
+
+              obj.Key;
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>obj.Key</code><span>'Value'</span></div>
+          </div>
+        </div>
+        <aside class="notes">배열은 번호로 꺼내지만 객체는 이름으로 꺼낸다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">5. Object</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            let teacher = {
+              정보: '윤경t',
+              한국사: '영은t',
+            };
+
+            teacher.정보;
+            teacher.한국사;
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">5. Object</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let teacher = {
+                정보: '윤경t',
+                한국사: '영은t',
+              };
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>teacher.정보</code><span>'윤경t'</span></div>
+            <div class="row"><code>teacher.한국사</code><span>'영은t'</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">5. Object <span class="tag">배열과 비교</span></h3>
+        <div class="compare">
+          <div><span class="tag-lang">배열</span><p><code>fruits[0]</code></p><em>순서가 중요할 때</em></div>
+          <div><span class="tag-lang">객체</span><p><code>teacher.정보</code></p><em>이름이 중요할 때</em></div>
+        </div>
+        <aside class="notes">둘을 언제 쓰는지 헷갈려한다. 순서 대 이름으로 정리해줄 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">5. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">{ }</code> &mdash; 이름표를 붙여 값을 묶는다</li>
+          <li><code class="inline">객체.이름</code> 으로 꺼낸다</li>
+          <li>순서가 필요하면 배열, 이름이 필요하면 객체</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>6. if &amp; else</h2><p class="lead">조건에 따라 갈라지려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            if (조건) // 조건이 true일 때 실행할 코드
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              if (true) console.log("arg is true");
+              if (false) console.log("arg is not true");
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">arg is true</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">함정</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              if (true)
+                console.log("message1");
+                console.log("message2");
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message1</div>
+            <div class="ln">message2</div>
+          </div>
+        </div>
+        <p class="ask">중괄호가 없는데 message2도 찍힐까요?</p>
+        <aside class="notes">중괄호가 없으면 if는 바로 다음 한 줄만 가져간다. message2는 if와 무관하게 항상 실행된다. 들여쓰기에 속지 말라고 강조할 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">함정</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              if (false)
+                console.log("message1");
+                console.log("message2");
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message2</div>
+          </div>
+        </div>
+        <aside class="notes">조건을 false로 바꿔보면 확실해진다. message2만 나온다. 이래서 중괄호를 항상 쓴다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">중괄호</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              if (true) {
+                console.log("message1");
+                console.log("message2");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message1</div>
+            <div class="ln">message2</div>
+          </div>
+        </div>
+        <aside class="notes">중괄호로 묶으면 여러 줄을 한 덩어리로 가져간다. 조건이 하나든 여럿이든 항상 중괄호를 쓰는 습관을 들이게 할 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">if 두 개</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 1;
+
+              if (a == 0) {
+                console.log("message0");
+              }
+
+              if (a == 1) {
+                console.log("message1");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message1</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">else if</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 1;
+
+              if (a == 0) {
+                console.log("message0");
+              } else if (a == 1) {
+                console.log("message1");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message1</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">else if</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 0;
+
+              if (a == 0) {
+                console.log("message0");
+              } else if (a == 1) {
+                console.log("message1");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">message0</div>
+          </div>
+        </div>
+        <aside class="notes">앞이 참이면 뒤는 아예 검사하지 않는다. if 두 개와 else if의 차이가 여기서 갈린다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">else</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 5;
+
+              if (a == 0) {
+                console.log("message0");
+              } else {
+                console.log("아무것도 안 맞음");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">아무것도 안 맞음</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. if &amp; else <span class="tag">== 주의</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let a = 1;
+
+              if (a == true) {
+                console.log("if문 실행됨");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">if문 실행됨</div>
+          </div>
+        </div>
+        <aside class="notes">== 라서 1과 true를 같다고 본다. === 로 바꾸면 실행되지 않는다. 2장에서 배운 내용과 이어진다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">6. 정리</h3>
+        <ul class="summary-card">
+          <li>중괄호는 <strong>항상</strong> 쓴다</li>
+          <li><code class="inline">else if</code> &mdash; 앞이 맞으면 뒤는 안 본다</li>
+          <li><code class="inline">else</code> &mdash; 다 아니면 여기</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>7. switch-case</h2><p class="lead">한 값을 여러 경우와 맞춰보려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">7. switch-case</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            let a = 1;
+
+            switch (a) {
+              case 0:
+                console.log(0);
+              case 1:
+                console.log(1);
+              case 2:
+                console.log(2);
+              default:
+                console.log("일치하는 값이 없음");
+            }
+          </code>
+        </pre>
+        <p class="ask">a가 1이면 뭐가 찍힐까요?</p>
+        <aside class="notes">결과를 예상시켜 볼 것. 대부분 1만 나온다고 답한다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">7. switch-case <span class="tag">함정</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              switch (a) {   // a === 1
+                case 0:
+                  console.log(0);
+                case 1:
+                  console.log(1);
+                case 2:
+                  console.log(2);
+                default:
+                  console.log("일치하는 값이 없음");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">1</div>
+            <div class="ln">2</div>
+            <div class="ln">일치하는 값이 없음</div>
+          </div>
+        </div>
+        <aside class="notes">맞는 case를 찾으면 거기서부터 아래로 전부 실행된다. 이걸 fall-through라고 한다. 예상과 다르다는 반응을 꼭 끌어낼 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">7. switch-case <span class="tag">break</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              switch (a) {   // a === 1
+                case 0:
+                  console.log(0);
+                  break;
+                case 1:
+                  console.log(1);
+                  break;
+                case 2:
+                  console.log(2);
+                  break;
+                default:
+                  console.log("일치하는 값이 없음");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">1</div>
+          </div>
+        </div>
+        <aside class="notes">break가 "여기서 빠져나가라"는 뜻. 이제 1만 나온다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">7. 정리</h3>
+        <ul class="summary-card">
+          <li>맞는 <code class="inline">case</code>부터 <strong>아래로 계속</strong> 실행된다</li>
+          <li>그래서 <code class="inline">break</code>를 꼭 붙인다</li>
+          <li><code class="inline">default</code> &mdash; 아무것도 안 맞을 때</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>8. for 반복문</h2><p class="lead">정해진 횟수만큼 반복하려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">8. for 반복문</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            for (변수 선언; 조건; 증감) { }
+          </code>
+        </pre>
+        <aside class="notes">세 자리의 역할을 하나씩 짚어줄 것. 시작값, 계속할 조건, 매번 할 일.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">8. for 반복문</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              for (let i = 0; i &lt; 10; i++) {
+                console.log(`${i}번`);
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">0번</div>
+            <div class="ln">1번</div>
+            <div class="ln">2번</div>
+            <div class="ln">…</div>
+            <div class="ln">9번</div>
+          </div>
+        </div>
+        <aside class="notes">백틱(`)을 써야 ${i}가 값으로 바뀐다. 큰따옴표를 쓰면 글자 그대로 ${i}가 찍힌다. 키보드에서 백틱 위치를 알려줄 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">8. for 반복문 <span class="tag">배열과</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              const fruits = ['사과', '바나나', '포도'];
+
+              for (let i = 0; i &lt; fruits.length; i++) {
+                console.log(fruits[i]);
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">사과</div>
+            <div class="ln">바나나</div>
+            <div class="ln">포도</div>
+          </div>
+        </div>
+        <aside class="notes">for와 배열이 만나는 지점. 실무에서 제일 많이 쓰는 조합이다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">8. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">for (let i = 0; i &lt; N; i++)</code> &mdash; N번 반복</li>
+          <li>글자 안에 값을 넣으려면 백틱과 <code class="inline">${ }</code></li>
+          <li>배열을 처음부터 끝까지 훑을 때 쓴다</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>9. while &amp; do-while</h2><p class="lead">조건이 참인 동안 반복하려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. while &amp; do-while</h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            while (조건) { }
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. while &amp; do-while <span class="tag">주의</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              while (true) {
+                console.log("실행");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔 (무한)">
+            <div class="ln">실행</div>
+            <div class="ln">실행</div>
+            <div class="ln">실행</div>
+            <div class="ln">…</div>
+          </div>
+        </div>
+        <aside class="notes">조건이 계속 참이면 영원히 돈다. 브라우저가 멈춘다. 시연하려면 탭을 닫을 각오를 하고 할 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. while &amp; do-while</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              while (false) {
+                console.log("실행");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln empty">(출력 없음)</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. while &amp; do-while <span class="tag">제대로</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              let i = 0;
+              while (i &lt; 3) {
+                console.log(i);
+                i++;
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">0</div>
+            <div class="ln">1</div>
+            <div class="ln">2</div>
+          </div>
+        </div>
+        <aside class="notes">조건을 언젠가 거짓으로 만드는 줄(i++)이 반드시 있어야 한다. 이걸 빠뜨리는 게 무한 루프의 원인.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. while &amp; do-while <span class="tag">do-while</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              do {
+                console.log("실행됨");
+              } while (false);
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">실행됨</div>
+          </div>
+        </div>
+        <aside class="notes">조건이 거짓인데도 한 번은 실행됐다. 검사를 나중에 하기 때문. while과의 유일한 차이다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">9. 정리</h3>
+        <div class="compare">
+          <div><span class="tag-lang">while</span><p>검사하고 실행</p><em>0번 실행될 수 있음</em></div>
+          <div><span class="tag-lang">do-while</span><p>실행하고 검사</p><em>최소 1번은 실행</em></div>
+        </div>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>10. break, continue</h2><p class="lead">반복 도중에 끼어들려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">10. break, continue <span class="tag">break</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              for (let i = 0; i &lt; 10; i++) {
+                if (i == 6) break;
+                console.log(i);
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">0 1 2 3 4 5</div>
+          </div>
+        </div>
+        <aside class="notes">break는 반복문을 통째로 끝낸다. 6 이후는 아예 돌지 않는다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">10. break, continue <span class="tag">continue</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              for (let i = 0; i &lt; 10; i++) {
+                if (i == 6) continue;
+                console.log(i);
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">0 1 2 3 4 5 7 8 9</div>
+          </div>
+        </div>
+        <aside class="notes">continue는 이번 회차만 건너뛴다. 6만 빠지고 7부터 다시 나온다. break와 나란히 놓고 비교시킬 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">10. 정리</h3>
+        <ul class="summary-card">
+          <li><code class="inline">break</code> &mdash; 반복문을 완전히 빠져나온다</li>
+          <li><code class="inline">continue</code> &mdash; 이번 회차만 건너뛰고 계속한다</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>11. 함수</h2><p class="lead">코드를 묶어서 재사용하려면</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수</h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              function add(a, b) {
+                return a + b;
+              }
+
+              add(1, 2);
+              add(10, 20);
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>add(1, 2)</code><span>3</span></div>
+            <div class="row"><code>add(10, 20)</code><span>30</span></div>
+          </div>
+        </div>
+        <aside class="notes">인자를 받아서 return으로 돌려준다. 같은 코드를 값만 바꿔 여러 번 쓰는 게 함수의 목적.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 1</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            function 함수이름(인자) {
+              // 함수 내용
+            }
+          </code>
+        </pre>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 1</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            function 함수이름(인자) {
+              // 함수 내용
+            }
+          </code>
+        </pre>
+                <ul class="summary-card">
+                  <li>호이스팅 &mdash; 선언 위에서도 부를 수 있다</li>
+                  <li>this 바인딩</li>
+                  <li>arguments 객체</li>
+                  <li>디버깅 시 StackTrace에 이름이 남는다</li>
+                  <li>new로 객체 생성 가능</li>
+                </ul>
+        <aside class="notes">가장 기능이 많은 형태. 다섯 개를 다 이해할 필요는 없고 "제일 기본형"으로만 알아도 된다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">호이스팅</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              hello();   // 선언보다 위에서 불렀는데
+
+              function hello() {
+                console.log("안녕");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">안녕</div>
+          </div>
+        </div>
+        <aside class="notes">function 선언은 위로 끌어올려진 것처럼 동작한다. 이게 호이스팅.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 2</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            const 함수이름 = function (인자) {
+              // 함수 내용
+            }
+          </code>
+        </pre>
+                <p class="hint">function 을 값처럼 변수에 담는 방식</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 2</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              hello();   // 아직 만들어지기 전
+
+              const hello = function () {
+                console.log("안녕");
+              }
+            </code>
+          </pre>
+          <div class="demo console" data-label="콘솔">
+            <div class="ln">ReferenceError: Cannot access</div>
+            <div class="ln">'hello' before initialization</div>
+          </div>
+        </div>
+        <aside class="notes">1번과의 유일하고 결정적인 차이. 변수에 담는 방식은 호이스팅이 안 되므로 선언 위에서 못 부른다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 3</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            const 함수이름 = (인자) =&gt; {
+              // 함수 내용
+            }
+          </code>
+        </pre>
+                <p class="hint">화살표 함수 &mdash; 요즘 가장 많이 쓰는 형태</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">만드는 법 3</span></h3>
+        <pre>
+          <code class="language-javascript" data-trim>
+            const 함수이름 = (인자) =&gt; {
+              // 함수 내용
+            }
+          </code>
+        </pre>
+                <ul class="summary-card">
+                  <li>짧다. 한 줄이면 중괄호와 return도 생략된다</li>
+                  <li>this를 자기가 갖지 않고 바깥에서 그대로 가져온다</li>
+                  <li>arguments 객체가 없다</li>
+                  <li>new로 객체를 만들 수 없다</li>
+                </ul>
+        <aside class="notes">this를 바깥에서 가져온다는 점이 실무에서 가장 크게 체감된다. 2강 class와 이벤트에서 다시 나온다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 함수 <span class="tag">한 줄</span></h3>
+        <div class="split">
+          <pre>
+            <code class="language-javascript" data-trim>
+              const add = (a, b) =&gt; a + b;
+
+              add(1, 2);
+            </code>
+          </pre>
+          <div class="demo values" data-label="값">
+            <div class="row"><code>add(1, 2)</code><span>3</span></div>
+          </div>
+        </div>
+        <aside class="notes">중괄호를 빼면 그 식의 결과가 그대로 return된다.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">11. 정리</h3>
+        <table class="summary">
+          <tr><td>function 이름()</td><td>기본형. 선언 위에서도 호출 가능</td></tr>
+          <tr><td>const 이름 = function</td><td>값처럼 담는다. 선언 위에서 호출 불가</td></tr>
+          <tr><td>const 이름 = () =&gt;</td><td>짧다. this를 바깥에서 가져온다</td></tr>
+        </table>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>정리</h2><p class="lead">오늘 배운 것</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">한눈에</h3>
+        <table class="summary">
+          <tr><td>const / let</td><td>값에 이름 붙이기</td></tr>
+          <tr><td>=== !==</td><td>타입까지 따지는 비교</td></tr>
+          <tr><td>+ - * / %</td><td>계산, Math 도구 상자</td></tr>
+          <tr><td>[ ]</td><td>배열 &mdash; 순서로 꺼낸다 (0부터)</td></tr>
+          <tr><td>{ }</td><td>객체 &mdash; 이름으로 꺼낸다</td></tr>
+          <tr><td>if / else if / else</td><td>갈라지기</td></tr>
+          <tr><td>switch / break</td><td>여러 경우와 맞추기</td></tr>
+          <tr><td>for / while</td><td>반복하기</td></tr>
+          <tr><td>break / continue</td><td>반복 도중 끼어들기</td></tr>
+          <tr><td>function / =&gt;</td><td>묶어서 재사용하기</td></tr>
+        </table>
+      </section>
+
+    </section>
+
+    <section data-transition="convex">
+
+      <section>
+        <h2>실습</h2><p class="lead">콘솔에 직접 쳐봅시다</p>
+      </section>
+
+      <section>
+        <h3 class="slide-title">실습 과제</h3>
+        <ol class="toc">
+          <li>1부터 100까지 더한 값을 구하기</li>
+          <li>배열에서 가장 큰 수 찾기</li>
+          <li>짝수만 출력하기 (<code class="inline">%</code> 활용)</li>
+          <li>위 셋을 각각 함수로 만들기</li>
+        </ol>
+        <p class="hint">오늘 배운 것만으로 전부 풀 수 있습니다</p>
+        <aside class="notes">1번은 같이 풀어준다. 2번부터 각자. 다 못 해도 괜찮다고 말해줄 것.</aside>
+      </section>
+
+      <section>
+        <h3 class="slide-title">더 볼 것</h3>
+        <ul class="toc">
+          <li><a href="https://developer.mozilla.org/ko/docs/Web/JavaScript" target="_blank" rel="noreferrer">MDN JavaScript 문서</a> &mdash; 문법이 기억 안 날 때</li>
+          <li><a href="https://ko.javascript.info/" target="_blank" rel="noreferrer">모던 JavaScript 튜토리얼</a> &mdash; 한국어 입문서</li>
+        </ul>
+      </section>
+
+      <section data-transition="zoom">
+        <h1>끝</h1><p class="subtitle">2강에서는 class, 비동기, DOM 조작</p>
+      </section>
+
+    </section>
+
+  </div>
+</div>
+</body>
+
+</html>
